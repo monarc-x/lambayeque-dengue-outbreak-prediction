@@ -1,6 +1,7 @@
 # Dengue prediction for Lambayeque (Peru)
 
 Repository: [github.com/monarc-x/lambayeque-dengue-outbreak-prediction](https://github.com/monarc-x/lambayeque-dengue-outbreak-prediction)
+Live dashboard: [monarc-x.github.io/lambayeque-dengue-outbreak-prediction](https://monarc-x.github.io/lambayeque-dengue-outbreak-prediction/) (deployed from `web/` by GitHub Pages)
 
 Research project *"Modelo de machine learning para el pronóstico anual de dengue asociado a El Niño costero en José Leonardo Ortiz, Lambayeque"*. The main pipeline estimates **annual dengue cases** in José Leonardo Ortiz (ubigeo 140105) with a model trained on 212 coastal districts and the coastal El Niño index (ICEN), and presents the 2024 validation and the 2026–2027 forecast in a decision-support dashboard.
 

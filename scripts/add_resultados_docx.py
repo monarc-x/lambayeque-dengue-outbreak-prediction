@@ -262,8 +262,9 @@ def main() -> None:
         "el nivel de riesgo, el último valor del ICEN y la ubicación del distrito en un mapa. La vista "
         "Validación 2024 muestra el periodo de entrenamiento, los casos reales frente a los pronosticados y el "
         "error del modelo. El panel lee los resultados del modelo desde un archivo JSON, por lo que se "
-        "actualiza al volver a ejecutar el pipeline con datos nuevos. El código fuente, los datos del distrito "
-        "y el panel están disponibles en el repositorio "
+        "actualiza al volver a ejecutar el pipeline con datos nuevos. El panel está publicado en "
+        "https://monarc-x.github.io/lambayeque-dengue-outbreak-prediction/ y el código fuente y los datos del "
+        "distrito están disponibles en el repositorio "
         "https://github.com/monarc-x/lambayeque-dengue-outbreak-prediction."
     )
 
