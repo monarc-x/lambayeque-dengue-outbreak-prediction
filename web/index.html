@@ -414,6 +414,178 @@
       padding: 1rem;
       border-radius: 14px;
     }
+    #view-forecast .spotlight {
+      grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1.25fr) minmax(260px, 0.95fr);
+    }
+    .map-card { display: flex; flex-direction: column; }
+    .map-card #map { flex: 1; height: auto; min-height: 220px; }
+    html { scroll-behavior: smooth; }
+    .scroll-cue {
+      justify-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.65rem 1.2rem;
+      border-radius: 999px;
+      background: var(--panel-solid);
+      border: 1px solid #f6c1cc;
+      box-shadow: var(--shadow);
+      color: var(--alto);
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .scroll-cue:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(225, 29, 72, 0.18); }
+    .scroll-cue svg { animation: cue-bounce 1.4s ease-in-out infinite; }
+    @keyframes cue-bounce {
+      0%, 100% { transform: translateY(-3px); }
+      50% { transform: translateY(4px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-cue svg { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+    #authorities { scroll-margin-top: 1rem; }
+    @media (max-width: 1250px) {
+      #view-forecast .spotlight { grid-template-columns: minmax(240px, 0.85fr) minmax(0, 1.35fr); }
+      #view-forecast .map-card { grid-column: 1 / -1; }
+      .map-card #map { min-height: 300px; }
+    }
+    @media (max-width: 900px) {
+      #view-forecast .spotlight { grid-template-columns: 1fr; }
+    }
+
+    /* ---------- Apartado para autoridades ---------- */
+    .auth-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .auth-head .help { margin: 0; max-width: 46rem; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-deep);
+      margin-bottom: 0.3rem;
+    }
+    .alert-band {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 1rem 1.4rem;
+      border-radius: 16px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.1rem;
+      border: 1px solid;
+    }
+    .alert-band.alto { background: #fff1f3; border-color: #fbc7d2; }
+    .alert-band.medio { background: #fff4ec; border-color: #f6d2bd; }
+    .alert-band.bajo { background: #eefaf8; border-color: #bfe6df; }
+    .alert-level {
+      font-family: "Syne", sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.6rem 0.9rem;
+      border-radius: 12px;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .alert-band.alto .alert-level { background: var(--alto); }
+    .alert-band.medio .alert-level { background: var(--medio); }
+    .alert-band.bajo .alert-level { background: var(--accent-deep); }
+    .alert-text b { font-size: 1rem; }
+    .alert-text p { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.88rem; line-height: 1.4; }
+    .alert-num { text-align: right; }
+    .alert-num b { display: block; font-family: "Syne", sans-serif; font-size: 1.9rem; line-height: 1; }
+    .alert-num span { color: var(--muted); font-size: 0.78rem; font-weight: 600; }
+    .auth-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 1.1rem;
+      margin-bottom: 1.1rem;
+    }
+    .sub-card {
+      background: #fff;
+      border: 1px solid #e2eef1;
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+      min-width: 0;
+    }
+    .sub-card h3 {
+      font-family: "Syne", sans-serif;
+      font-size: 0.98rem;
+      margin: 0 0 0.2rem;
+      letter-spacing: -0.01em;
+    }
+    .sub-card .help { font-size: 0.82rem !important; margin-bottom: 0.7rem !important; }
+    .compare-row {
+      display: grid;
+      grid-template-columns: 8.5rem minmax(0, 1fr) 4.2rem;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.84rem;
+      margin: 0.45rem 0;
+    }
+    .compare-row .bar-track { background: #eef5f6; border-radius: 6px; height: 14px; overflow: hidden; }
+    .compare-row .bar-fill { height: 100%; border-radius: 6px; background: rgba(24,50,58,0.55); }
+    .compare-row.is-forecast .bar-fill { background: repeating-linear-gradient(135deg, var(--alto) 0 6px, #f0597a 6px 12px); }
+    .compare-row.is-threshold .bar-fill { background: var(--medio); }
+    .compare-row .num { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .compare-row.is-forecast { font-weight: 700; }
+    .chart-wrap.small { height: 230px; }
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.8rem;
+      margin-bottom: 1.1rem;
+    }
+    .phase {
+      position: relative;
+      background: #fff;
+      border: 1px solid #e2eef1;
+      border-radius: 14px;
+      padding: 0.95rem 1rem 1rem;
+      border-top: 4px solid var(--accent);
+    }
+    .phase.now { border-top-color: var(--alto); box-shadow: 0 8px 22px rgba(225,29,72,0.12); }
+    .phase.peak { border-top-color: var(--medio); }
+    .phase .when { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .phase.now .when::after {
+      content: "Ahora";
+      margin-left: 0.4rem;
+      background: var(--alto);
+      color: #fff;
+      padding: 0.08rem 0.4rem;
+      border-radius: 6px;
+      font-size: 0.66rem;
+    }
+    .phase h4 { font-family: "Syne", sans-serif; font-size: 0.98rem; margin: 0.25rem 0 0.55rem; }
+    .phase ul { margin: 0; padding-left: 1.05rem; font-size: 0.84rem; line-height: 1.45; }
+    .phase li { margin-bottom: 0.3rem; }
+    .phase .who { display: block; color: var(--accent-deep); font-weight: 700; font-size: 0.74rem; }
+    .phase .extra { display: none; }
+    .phase.intense .extra { display: list-item; }
+    @media (max-width: 1100px) {
+      .timeline { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 900px) {
+      .auth-grid { grid-template-columns: 1fr; }
+      .alert-band { grid-template-columns: 1fr; }
+      .alert-num { text-align: left; }
+    }
+    @media (max-width: 560px) {
+      .timeline { grid-template-columns: 1fr; }
+      .compare-row { grid-template-columns: 6.5rem minmax(0, 1fr) 3.6rem; }
+    }
     @media (max-width: 1100px) {
       .ops-row { grid-template-columns: 1fr; }
       #map, .side-scroll { height: auto; max-height: 380px; }
@@ -470,11 +642,88 @@
             </table>
           </div>
         </section>
+        <section class="card map-card">
+          <h2>Ubicación y riesgo 2027</h2>
+          <p class="help">Color según el riesgo estimado para 2027.</p>
+          <div id="map"></div>
+        </section>
       </div>
-      <section class="card">
-        <h2>Ubicación y riesgo 2027</h2>
-        <p class="help">Color según el riesgo estimado para 2027 frente al historial del distrito.</p>
-        <div id="map"></div>
+
+      <a class="scroll-cue" href="#authorities">
+        <span>Baja para ver las recomendaciones para autoridades</span>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4v15m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+
+      <section class="card" id="authorities" aria-labelledby="auth-title">
+        <div class="auth-head">
+          <div>
+            <span class="eyebrow">Para autoridades y tomadores de decisión</span>
+            <h2 id="auth-title">¿Qué hacer con este pronóstico?</h2>
+            <p class="help">
+              Traduce el pronóstico 2027, con El Niño costero extraordinario que prevé el ENFEN,
+              en un nivel de alerta y un calendario de acciones para la próxima temporada.
+            </p>
+          </div>
+        </div>
+
+        <div class="alert-band" id="alert-band"></div>
+
+        <div class="auth-grid">
+          <div class="sub-card">
+            <h3>Magnitud frente a años anteriores</h3>
+            <p class="help">Casos anuales del distrito.</p>
+            <div id="compare-bars"></div>
+          </div>
+          <div class="sub-card">
+            <h3>¿Cuándo llegarían los casos? (2027)</h3>
+            <p class="help" id="season-help">Pronóstico repartido según el patrón mensual histórico del distrito (2000–2025).</p>
+            <div class="chart-wrap small"><canvas id="seasonChart"></canvas></div>
+          </div>
+        </div>
+
+        <h3 style="font-family:Syne,sans-serif;font-size:1.02rem;margin:0 0 0.6rem">Calendario de acciones recomendadas</h3>
+        <div class="timeline" id="timeline">
+          <div class="phase now">
+            <span class="when">Nov – dic 2026</span>
+            <h4>Preparación</h4>
+            <ul>
+              <li>Activar el plan de contingencia y la sala situacional de dengue.<span class="who">GERESA · Red de Salud Chiclayo</span></li>
+              <li>Campaña de eliminación de criaderos e inservibles casa por casa.<span class="who">Municipalidad de JLO · comunidad</span></li>
+              <li>Programar compra de larvicida, insecticida, reactivos y sales de rehidratación.<span class="who">GERESA · logística</span></li>
+              <li class="extra">Capacitar al personal de los EESS en manejo clínico de dengue con signos de alarma.<span class="who">EESS del distrito</span></li>
+            </ul>
+          </div>
+          <div class="phase">
+            <span class="when">Ene – mar 2027</span>
+            <h4>Inicio de la temporada</h4>
+            <ul>
+              <li>Control larvario y vigilancia entomológica (índice aédico) por sectores.<span class="who">Salud ambiental</span></li>
+              <li>Notificación semanal y comparación con la curva esperada.<span class="who">Epidemiología</span></li>
+              <li>Comunicación de riesgo: tapar depósitos de agua, uso de repelente.<span class="who">Municipalidad · medios locales</span></li>
+              <li class="extra">Asegurar abastecimiento de agua para reducir almacenamiento en baldes y tanques.<span class="who">Municipalidad · EPSEL</span></li>
+            </ul>
+          </div>
+          <div class="phase peak">
+            <span class="when">Abr – jun 2027</span>
+            <h4>Pico esperado</h4>
+            <ul>
+              <li id="peak-share">Concentra la mayor parte de los casos históricos.</li>
+              <li>Fumigación espacial focalizada en conglomerados con casos.<span class="who">Salud ambiental</span></li>
+              <li>Unidades de febriles y camas de hidratación en los EESS.<span class="who">GERESA · hospitales</span></li>
+              <li class="extra">Reporte diario de casos y ocupación hospitalaria a la sala situacional.<span class="who">Epidemiología</span></li>
+            </ul>
+          </div>
+          <div class="phase">
+            <span class="when">Jul 2027 en adelante</span>
+            <h4>Cierre y evaluación</h4>
+            <ul>
+              <li>Comparar casos reales con el pronóstico y documentar lecciones.<span class="who">Epidemiología</span></li>
+              <li>Mantener el recojo de inservibles para cortar la transmisión residual.<span class="who">Municipalidad de JLO</span></li>
+              <li>Actualizar el modelo con los casos de 2026 y 2027 al publicarse.<span class="who">Equipo del modelo</span></li>
+            </ul>
+          </div>
+        </div>
+
       </section>
     </div>
 
@@ -497,7 +746,6 @@
     </div>
   </main>
 
-  <footer id="footer-note"></footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -515,9 +763,6 @@
         const res = await fetch("./data/dashboard.json", { cache: "no-store" });
         if (!res.ok) throw new Error("No se pudo cargar data/dashboard.json. Ejecuta 05_annual_elnino_model.py.");
         data = await res.json();
-        const m = data.meta;
-        document.getElementById("footer-note").textContent =
-          `${m.nota} Fuentes: ${m.fuente_casos}; ${m.fuente_clima}. Modelo: ${m.modelo}.`;
         document.getElementById("modeForecast").onclick = () => setMode("forecast");
         document.getElementById("modeValidation").onclick = () => setMode("validation");
         setMode("forecast");
@@ -596,6 +841,82 @@
 
       renderMap(m, enfen);
       if (mapRef) setTimeout(() => mapRef.invalidateSize(), 50);
+      renderAuthorities(enfen);
+    }
+
+    // Porcentaje de casos por mes en JLO, 2000–2025 (data/jlo/jlo_casos_mensuales_2000_2025.csv)
+    const MONTHLY_SHARE = [0.7, 3.4, 7.3, 23.8, 34.0, 15.1, 10.2, 2.0, 1.6, 1.1, 0.4, 0.4];
+    const RESPONSE = {
+      alto: { nivel: "Alerta roja", texto: "Activar plan de contingencia y reforzar EESS antes de la temporada." },
+      medio: { nivel: "Alerta amarilla", texto: "Intensificar control larvario y vigilancia; preparar insumos." },
+      bajo: { nivel: "Vigilancia", texto: "Mantener vigilancia rutinaria y recojo de inservibles." },
+    };
+    let seasonChart = null;
+
+    function percentile(values, p) {
+      const s = [...values].sort((a, b) => a - b);
+      const idx = (s.length - 1) * p / 100;
+      const lo = Math.floor(idx), hi = Math.ceil(idx);
+      return s[lo] + (s[hi] - s[lo]) * (idx - lo);
+    }
+
+    function renderAuthorities(sc) {
+      const hist = data.casos_anuales.map(r => r.casos);
+      const p66 = Math.round(percentile(hist, 66));
+      const p90 = Math.round(percentile(hist, 90));
+      const err = data.validacion.error_pct / 100;
+      const lo = sc.predicho * (1 - err), hi = sc.predicho * (1 + err);
+      const resp = RESPONSE[sc.riesgo] || RESPONSE.bajo;
+      const times = sc.predicho / p90;
+
+      document.getElementById("alert-band").className = `alert-band ${sc.riesgo}`;
+      document.getElementById("alert-band").innerHTML = `
+        <span class="alert-level">${resp.nivel}</span>
+        <div class="alert-text">
+          <b>Riesgo ${sc.riesgo} para 2027 · ${sc.etiqueta}</b>
+          <p>${resp.texto} ${times >= 1
+            ? `El pronóstico es <b>${times.toFixed(times >= 10 ? 0 : 1)} veces</b> el umbral de riesgo alto (${p90} casos).`
+            : `El pronóstico está por debajo del umbral de riesgo alto (${p90} casos), pero sobre el medio (${p66}).`}</p>
+        </div>
+        <div class="alert-num">
+          <b>${fmt(sc.predicho)}</b>
+          <span>casos estimados · rango ${fmt(lo)}–${fmt(hi)}</span>
+        </div>`;
+
+      const rowsCmp = [
+        { label: "2024", v: data.casos_anuales.find(r => r.anio === 2024)?.casos ?? 0 },
+        { label: "2025", v: data.casos_anuales.at(-1).casos },
+        { label: "2026 estimado", v: data.pronostico_2026.predicho, cls: "is-forecast" },
+        { label: "2027 estimado", v: sc.predicho, cls: "is-forecast" },
+      ];
+      const max = Math.max(...rowsCmp.map(r => r.v));
+      document.getElementById("compare-bars").innerHTML = rowsCmp.map(r => `
+        <div class="compare-row ${r.cls || ""}">
+          <span>${r.label}</span>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.max(1, r.v / max * 100)}%"></div></div>
+          <span class="num">${fmt(r.v)}</span>
+        </div>`).join("");
+
+      const monthly = MONTHLY_SHARE.map(s => sc.predicho * s / 100);
+      const peakShare = MONTHLY_SHARE.slice(3, 6).reduce((a, b) => a + b, 0);
+      document.getElementById("peak-share").innerHTML =
+        `Abril a junio concentran el <b>${Math.round(peakShare)} %</b> de los casos históricos; mayo es el mes más alto (~${fmt(monthly[4])} casos en 2027).`;
+      if (seasonChart) seasonChart.destroy();
+      seasonChart = new Chart(document.getElementById("seasonChart"), {
+        type: "bar",
+        data: {
+          labels: MONTHS,
+          datasets: [{
+            label: "Casos esperados",
+            data: monthly.map(Math.round),
+            backgroundColor: MONTHS.map((_, i) => i >= 3 && i <= 5 ? "rgba(234,140,93,0.85)" : "rgba(58,168,160,0.6)"),
+            borderRadius: 6,
+          }],
+        },
+        options: { ...chartOptions(""), plugins: { legend: { display: false } } },
+      });
+
+      document.querySelectorAll("#timeline .phase").forEach(p => p.classList.toggle("intense", sc.riesgo === "alto"));
     }
 
     function renderValidation() {
